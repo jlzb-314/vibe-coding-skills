@@ -1,6 +1,11 @@
 ---
 name: tech-stack-selector
 description: 技术选型决策树与核心对比表。覆盖后端语言、数据库、前端框架、中间件、云厂商五大类的选型决策。当用户需要为项目做技术选型、对比多个候选技术、或需要 ADR 决策记录时使用。核心方法论：四维决策框架（业务/团队/生态/风险）+ 数据特征到技术映射，AI 给选项，人做权衡。不直接给"最优解"，先展开权衡。
+whenToUse: 当用户需要为项目做技术选型、对比候选技术、或写 ADR 决策记录时使用。
+metadata:
+  appendix: F
+  source: 《Vibe Coding 工程落地手册》第5章
+user-invocable: true
 ---
 
 # 附录 F：技术选型

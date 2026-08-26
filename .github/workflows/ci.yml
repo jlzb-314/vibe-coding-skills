@@ -1,0 +1,164 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+    tags: ['v*']
+  pull_request:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Lint：校验 plugin.yaml、SKILL.md frontmatter、Python 语法
+  # ---------------------------------------------------------------------------
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install PyYAML
+
+      - name: Validate plugin.yaml
+        run: |
+          python - <<'PY'
+          import yaml
+          with open('plugin.yaml', encoding='utf-8') as f:
+              data = yaml.safe_load(f)
+          assert data['name'], 'plugin.yaml: missing name'
+          assert data['version'], 'plugin.yaml: missing version'
+          assert data['dsh']['minVersion'], 'plugin.yaml: missing dsh.minVersion'
+          assert data['skills'], 'plugin.yaml: missing skills list'
+          print(f"plugin.yaml OK ({data['name']} v{data['version']}, {len(data['skills'])} skills)")
+          PY
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+
+          skills = [p for p in Path('.').rglob('SKILL.md') if '.git' not in p.parts]
+          errors = []
+          for p in skills:
+              text = p.read_text(encoding='utf-8')
+              if not text.startswith('---\n'):
+                  errors.append(f'{p}: missing YAML frontmatter (must start with ---)')
+                  continue
+              end = text.find('\n---', 4)
+              if end == -1:
+                  errors.append(f'{p}: unclosed frontmatter')
+                  continue
+              try:
+                  data = yaml.safe_load(text[4:end])
+              except Exception as e:  # noqa: BLE001
+                  errors.append(f'{p}: invalid YAML frontmatter: {e}')
+                  continue
+              if not isinstance(data, dict):
+                  errors.append(f'{p}: frontmatter must be a mapping')
+                  continue
+              if not data.get('name'):
+                  errors.append(f'{p}: frontmatter missing required "name"')
+              if not data.get('description'):
+                  errors.append(f'{p}: frontmatter missing required "description"')
+
+          if errors:
+              print('\n'.join(errors))
+              raise SystemExit(1)
+          print(f'Validated {len(skills)} SKILL.md files.')
+          PY
+
+      - name: Python syntax check
+        run: python -m compileall -q .
+
+  # ---------------------------------------------------------------------------
+  # Docs build：校验 skill 目录结构与 Markdown 相对链接
+  # ---------------------------------------------------------------------------
+  docs-build:
+    name: Docs build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify docs structure and links
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          errors = []
+
+          # 1. 每个 skill 目录必须有 SKILL.md
+          root = Path('dsh-vibe-coding-skills')
+          if root.exists():
+              for d in sorted(p for p in root.iterdir() if p.is_dir()):
+                  if not (d / 'SKILL.md').exists():
+                      errors.append(f'{d}: skill directory missing SKILL.md')
+
+          # 2. skill 集合与根 README 的相对链接必须可解析
+          #    （教程文档为参考资料，含示意性链接，不纳入 CI 校验）
+          md_files = [Path('README.md')] if Path('README.md').exists() else []
+          md_files += list(Path('dsh-vibe-coding-skills').rglob('*.md'))
+          for p in md_files:
+              text = p.read_text(encoding='utf-8')
+              for m in re.finditer(r'\]\(([^)]+\.md)\)', text):
+                  target = m.group(1).split('#')[0]
+                  if target.startswith(('http://', 'https://')):
+                      continue
+                  resolved = (p.parent / target).resolve()
+                  if not resolved.exists():
+                      errors.append(f'{p}: broken link -> {target}')
+
+          if errors:
+              print('\n'.join(errors))
+              raise SystemExit(1)
+          print('Docs structure and links OK.')
+          PY
+
+  # ---------------------------------------------------------------------------
+  # Unit tests（占位）：存在 tests/ 目录时运行 pytest，否则跳过
+  # ---------------------------------------------------------------------------
+  unit-tests:
+    name: Unit tests (placeholder)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run unit tests
+        run: |
+          if [ -d tests ]; then
+            pip install pytest
+            pytest -q
+          else
+            echo "No 'tests/' directory yet — placeholder. Add tests to enable this step."
+          fi
+
+  # ---------------------------------------------------------------------------
+  # Release-on-tag：推送 v* 标签且前面各 job 通过后创建 GitHub Release
+  # ---------------------------------------------------------------------------
+  release:
+    name: Release on tag
+    needs: [lint, docs-build, unit-tests]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true

@@ -1,6 +1,11 @@
 ---
 name: agent-dev-guide
 description: AI Agent 开发架构选型与避坑指南。覆盖四大架构模式（ReAct/Plan-and-Execute/Multi-Agent/Reflection）、框架选型决策树、LLM 模型选型、记忆管理方案、以及 16+ 个 Agent 特有陷阱的详细案例。当用户要开发 AI Agent、选择 Agent 框架/模型、设计记忆与工具调用、或排查 Agent 开发中的坑时使用。核心认知：Agent 是"概率性编程"，必须设计容错与兜底，且 Agent 不会取代判断力，只会放大判断力。
+whenToUse: 当用户要开发 AI Agent、选 Agent 架构/框架/模型、设计记忆与工具调用、或排查 Agent 开发中的坑时使用。
+metadata:
+  appendix: G
+  source: 《Vibe Coding 工程落地手册》附录 G
+user-invocable: true
 ---
 
 # 附录 G：AI Agent 开发架构选型与避坑指南

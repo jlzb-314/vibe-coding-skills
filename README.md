@@ -1,4 +1,37 @@
-dsh-skill-agent-dev-guide
+# dsh-vibe-coding-skills
+
+基于《Vibe Coding 工程落地手册》构建的 DeepSeek Harness（DSH）Skill 集合，覆盖软件工程全流程——从需求分析、架构设计到质量保障、Agent 开发。
+
+## 插件元数据
+
+`dsh-vibe-coding-skills/` 目录下的 [`plugin.yaml`](dsh-vibe-coding-skills/plugin.yaml) 声明本集合的插件元数据：
+
+| 项目 | 值 |
+|---|---|
+| 插件名 | `dsh-vibe-coding-skills` |
+| 版本 | `1.0.0` |
+| 支持的 DSH 版本 | `0.1.x`（开发者预览版） |
+| 运行时依赖 | DeepSeek Harness `>=0.1.0` |
+| 脚本依赖 | Python `>=3.10`（仅 Prompt 版本管理脚本） |
+| 安装 | `dsh plugin --profile <name> add github:jlzb-314/vibe-coding-skills` |
+
+## Skill 清单（8 个）
+
+| Skill | 附录 | 说明 |
+|---|---|---|
+| `vibe-decision-tree` | A | 软件工程决策树（项目/技术/故障/依赖） |
+| `vibe-prompt-templates` | B | 七阶段 AI 协作 Prompt 模板库 |
+| `vibe-case-studies` | C | 10 个崩盘案例复盘 |
+| `tech-debt-audit` | D | 技术债务识别、分类、量化与偿还 |
+| `ai-hallucination-guard` | E | AI 幻觉识别与验证（五步验证法） |
+| `tech-stack-selector` | F | 技术选型决策树与对比表 |
+| `agent-dev-guide` | G | Agent 开发架构选型与避坑指南 |
+| `architecture-boundary-analysis` | H | 全景边界重划式分析（行业基线 + 隐性关系 + 验证闭环） |
+
+---
+
+# dsh-skill-agent-dev-guide（附录 G）
+
 你让AI写Agent，但谁来教AI怎么写Agent？
 一个基于《Vibe Coding工程落地手册》附录G构建的 DeepSeek Harness Skill，
 覆盖Agent架构模式、框架选型、模型选型、组件选型、避坑指南和完整开发Checklist。
@@ -45,7 +78,7 @@ plain
 【参考资料】--> 10个框架详细对比 / 10个模型详细对比 / 16个陷阱案例
 安装
 bash
-dsh plugin --profile web add github:yourname/dsh-skill-agent-dev-guide
+dsh plugin --profile web add github:jlzb-314/vibe-coding-skills
 使用方式
 方式1：自动触发（推荐）
 安装后，在DSH中讨论以下话题时自动加载：

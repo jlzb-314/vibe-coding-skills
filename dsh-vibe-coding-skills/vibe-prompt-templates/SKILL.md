@@ -1,6 +1,11 @@
 ---
 name: vibe-prompt-templates
 description: AI 协作提示词模板库，覆盖 Vibe Coding 全流程七个阶段：需求分析、架构设计、后端代码生成、前端代码生成、测试用例、代码审查、监控配置。当用户需要向 AI 下达强约束型任务（要求 AI 先给设计理由/假设清单、再写代码，而非直接给代码）时使用。每个模板都含"角色/背景/任务/约束/人工校验点"五要素，并遵循一条铁律：先列假设与异常，人确认后再写代码。
+whenToUse: 当用户需要向 AI 下达强约束型任务、复用各阶段 Prompt 模板、或管理 Prompt 版本时使用。
+metadata:
+  appendix: B
+  source: 《Vibe Coding 工程落地手册》附录 B
+user-invocable: true
 ---
 
 # 附录 B：AI 协作提示词模板库

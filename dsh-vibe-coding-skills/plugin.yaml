@@ -1,0 +1,111 @@
+# ============================================================================
+# DSH (DeepSeek Harness) Skill 集合插件元数据
+# 仓库：https://github.com/jlzb-314/vibe-coding-skills
+# 安装：dsh plugin --profile <name> add github:jlzb-314/vibe-coding-skills
+# 发现：本仓库已添加 dsh-plugin topic
+# ============================================================================
+
+name: dsh-vibe-coding-skills
+version: 1.0.0
+description: >
+  基于《Vibe Coding 工程落地手册》的 8 个 DeepSeek Harness Skill 集合，
+  覆盖软件工程全流程：决策树、Prompt 模板、崩盘案例、技术债审计、
+  AI 幻觉验证、技术选型、Agent 开发、边界重划分析。
+
+# ----------------------------------------------------------------------------
+# 支持的 DSH 版本
+# ----------------------------------------------------------------------------
+# DSH = DeepSeek Harness（deepseek-ai/deepseek-harness）
+# 当前处于开发者预览版（v0.1.x），插件 API 可能变动。
+# 建议在 package.json / profile 中锁定具体版本，升级前在测试环境验证。
+dsh:
+  minVersion: "0.1.0"
+  maxVersion: "0.2.0"
+  preview: true
+  note: >
+    本集合仅依赖 DSH 的 skill 能力（SKILL.md + YAML frontmatter），
+    不依赖已移除的 .dsh-plugin manifest 或 repository-plugin 路径。
+    若 DSH skill frontmatter 字段（whenToUse/metadata 等）发生变更，
+    需同步更新各 SKILL.md 的 frontmatter。
+
+# ----------------------------------------------------------------------------
+# 依赖
+# ----------------------------------------------------------------------------
+dependencies:
+  runtime:
+    - name: deepseek-harness
+      version: ">=0.1.0 <0.3.0"
+      required: true
+  scripts:
+    - name: python
+      version: ">=3.10"
+      required: false
+      note: 仅 vibe-prompt-templates/scripts/prompt-version-manager.py 需要
+  npm:
+    # 本集合为纯 Markdown skill，无 npm 依赖。
+    # 若作为 profile bundle 分发，需在 package.json 中声明 dsh.bundle.patch。
+
+# ----------------------------------------------------------------------------
+# Skill 清单（8 个）
+# 每个 skill 的元数据（name/description）在各 SKILL.md 的 YAML frontmatter 中，
+# 此处为集合级索引。skill 名称为 kebab-case。
+# ----------------------------------------------------------------------------
+skills:
+  - name: vibe-decision-tree
+    path: vibe-decision-tree/SKILL.md
+    appendix: A
+    summary: 软件工程决策树（项目/技术/故障/依赖四棵决策树）
+
+  - name: vibe-prompt-templates
+    path: vibe-prompt-templates/SKILL.md
+    appendix: B
+    summary: 七阶段 AI 协作提示词模板库（强约束型）
+
+  - name: vibe-case-studies
+    path: vibe-case-studies/SKILL.md
+    appendix: C
+    summary: 10 个缺少架构思维导致崩盘的真实案例复盘
+
+  - name: tech-debt-audit
+    path: tech-debt-audit/SKILL.md
+    appendix: D
+    summary: 技术债务识别、分类、量化与偿还策略
+
+  - name: ai-hallucination-guard
+    path: ai-hallucination-guard/SKILL.md
+    appendix: E
+    summary: AI 幻觉识别与验证指南（五步验证法）
+
+  - name: tech-stack-selector
+    path: tech-stack-selector/SKILL.md
+    appendix: F
+    summary: 技术选型决策树与核心对比表
+
+  - name: agent-dev-guide
+    path: agent-dev-guide/SKILL.md
+    appendix: G
+    summary: Agent 开发架构选型与避坑指南
+
+  - name: architecture-boundary-analysis
+    path: architecture-boundary-analysis/SKILL.md
+    appendix: H
+    summary: 全景边界重划式分析（行业基线 + 隐性关系挖掘 + 验证闭环）
+
+# ----------------------------------------------------------------------------
+# 安装与发现
+# ----------------------------------------------------------------------------
+install: "dsh plugin --profile <name> add github:jlzb-314/vibe-coding-skills"
+topics:
+  - dsh-plugin
+  - vibe-coding
+  - software-engineering
+  - skills
+
+# ----------------------------------------------------------------------------
+# 元数据约定
+# ----------------------------------------------------------------------------
+# 1. 每个 skill 目录结构：<skill-name>/SKILL.md（必填）+ references/（详细版）
+# 2. SKILL.md frontmatter 必填：name、description；可选：whenToUse、metadata、
+#    disable-model-invocation、user-invocable
+# 3. skill 名称 kebab-case（^[a-z0-9]+(?:-[a-z0-9]+)*$）
+# 4. 本集合不依赖已废弃的 .dsh-plugin 格式，遵循 profile bundle 分发约定

@@ -1,6 +1,11 @@
 ---
 name: ai-hallucination-guard
 description: AI 幻觉识别与验证指南。提供幻觉的六种系统性倾向、五步验证法（存在性/时效性/一致性/边界/可执行）、风险等级评估（低/中/高）、以及各语言验证命令速查。当用户拿到 AI 生成的代码/选型/方案、不确定是否靠谱、需要快速验证 AI 是否在"编造 API/版本/配置"时使用。核心原则："不信任，但验证"——凡 AI 引用的库/API 运行前必须真实验证，关键决策由人拍板。
+whenToUse: 当用户拿到 AI 生成的代码/选型/方案、不确定是否靠谱、需要验证 AI 是否在编造 API/版本/配置时使用。
+metadata:
+  appendix: E
+  source: 《Vibe Coding 工程落地手册》附录 E
+user-invocable: true
 ---
 
 # 附录 E：AI 幻觉识别与验证指南
