@@ -20,8 +20,8 @@ user-invocable: true
 | 想搞清楚 Agent 和传统程序的区别 | 看 [核心认知](#g1-agent-的核心认知) |
 | 不知道该选哪种 Agent 架构 | 走 [架构模式决策](#g12-四大架构模式与选型) |
 | 要选 Agent 框架 / LLM 模型 | 查 [框架选型](#g2-框架选型速查) / [模型选型](#g3-llm-模型选型速查) |
-| 设计记忆、工具、部署 | 见 references 的 memory / framework / llm 文件 |
-| 踩坑了 / 想提前避坑 | 看 [16+ 陷阱案例](references/pitfall-cases.md) |
+| 设计记忆、工具、部署 | 见 references 的 memory / framework / llm / mcp 文件 |
+| 踩坑了 / 想提前避坑 | 看 [23 个陷阱案例](references/pitfall-cases.md) |
 
 ---
 
@@ -116,6 +116,17 @@ user-invocable: true
 | Llama 3 | 私有化部署、数据不出域 |
 
 完整模型对比表、按场景推荐、分层调用策略见 [`references/llm-comparison.md`](references/llm-comparison.md)。
+
+---
+
+## G.4 组件选型速查
+
+| 组件 | 内容 | 详细 |
+|---|---|---|
+| 记忆（Memory） | 8 种方案 + 推荐组合 + 向量库选型 | [memory-management.md](references/memory-management.md) |
+| 工具调用 / MCP | Function Calling / LangChain Tools / MCP 协议详解 | [mcp-guide.md](references/mcp-guide.md) |
+
+> MCP 是工具调用的标准化协议（"AI 的 USB-C 接口"）。工具数量 >10、跨团队协作、或安全隔离需求强时优先考虑。完整架构、选型矩阵、开发入门与避坑指南见 [`references/mcp-guide.md`](references/mcp-guide.md)。
 
 ---
 
